@@ -1,7 +1,5 @@
 # Index Librorum (TODO)
 
-Language: F#
-
 ## Features
 
 1. Sign up
@@ -21,7 +19,17 @@ Language: F#
 15. Search within a category
 16. Search across all categories
 
+## Architecture
+
+### Logical Architecture
+
+Web Server (F#) -> API Server (PostgREST) -> Database Server (PostgreSQL)
+
+### Infrastructure Architecture
+
+DNS Server (Route 53) -> External Load Balancer (Public ALB) -> Web Server (NixOS on EC2) -> Internal Load Balancer (Private ALB) -> API Server (NixOS on EC2) -> Database Server (RDS)
+
 ## Deployment
 
-- Local: Docker Compose
+- Local: devenv
 - AWS: Terraform + GitHub Actions
