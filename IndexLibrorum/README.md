@@ -46,8 +46,6 @@ flowchart LR
     DNS --> PubALB --> Web --> PrivALB --> API --> DB
 ```
 
-DNS Server (Route 53) -> External Load Balancer (Public ALB) -> Web Server (NixOS on EC2) -> Internal Load Balancer (Private ALB) -> API Server (NixOS on EC2) -> Database Server (RDS)
-
 ## Deployment
 
 - Local: devenv
