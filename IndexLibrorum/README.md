@@ -23,9 +23,28 @@
 
 ### Logical Architecture
 
-Web Server (F#) -> API Server (PostgREST) -> Database Server (PostgreSQL)
+```mermaid
+flowchart LR
+  Web["Web Server<br/>(F#)"]
+  API["API Server<br/>(PostgREST)"]
+  DB["Database Server<br/>(PostgreSQL)"]
+
+  Web --> API --> DB
+```
 
 ### Infrastructure Architecture
+
+```mermaid
+flowchart LR
+    DNS["DNS Server<br/>(Route 53)"]
+    PubALB["External Load Balancer<br/>(Public ALB)"]
+    Web["Web Server<br/>(NixOS on EC2)"]
+    PrivALB["Internal Load Balancer<br/>(Private ALB)"]
+    API["API Server<br/>(NixOS on EC2)"]
+    DB["Database Server<br/>(RDS)"]
+
+    DNS --> PubALB --> Web --> PrivALB --> API --> DB
+```
 
 DNS Server (Route 53) -> External Load Balancer (Public ALB) -> Web Server (NixOS on EC2) -> Internal Load Balancer (Private ALB) -> API Server (NixOS on EC2) -> Database Server (RDS)
 
